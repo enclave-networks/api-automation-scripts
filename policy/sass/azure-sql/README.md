@@ -14,6 +14,8 @@ If your SQL server's connection policy is set to `Proxy`, clients are not redire
 4. Run this script to configure subnet filtering rules on the policy, then enable it. Without filtering rules the policy routes all traffic through the Gateway
 5. Allow the Gateway's public IP address in the SQL server's firewall
 
+The script does not create the policy. It must already exist, or the script stops without changing anything.
+
 **The script replaces all subnet filtering rules on the policy**, so do not use a policy that also routes other traffic.
 
 The ranges cover every Azure SQL server in the region, not only yours. Traffic to any of them will use the Gateway.
