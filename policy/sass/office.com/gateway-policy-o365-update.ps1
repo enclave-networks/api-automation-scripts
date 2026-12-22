@@ -27,7 +27,7 @@ $headers = @{Authorization = "Bearer $apiKey"}
 $contentType = "application/json";
 
 $jsonUrl = "https://endpoints.office.com/endpoints/worldwide?clientrequestid=b10c5ed1-bad1-445f-b386-b919946339a7"
-$jsonResponse = Invoke-RestMethod -Uri $jsonUrl -Method Get -Headers $headers
+$jsonResponse = Invoke-RestMethod -Uri $jsonUrl -Method Get
 
 $subnets = @()
 $uniqueSubnets = @{}
