@@ -121,7 +121,8 @@ function Get-DnsIPv4Addresses {
         try
         {
             # resolve name and expand the IPAddress property
-            $resolved = Resolve-DnsName $dnsName -Type A | Select-Object -ExpandProperty IPAddress
+            # the answer for an alias also contains CNAME records, which have no IPAddress property
+            $resolved = Resolve-DnsName $dnsName -Type A | Where-Object { $_.Type -eq 'A' } | Select-Object -ExpandProperty IPAddress
 
             foreach ($ip in $resolved) {
                 $ipAddresses += [PSCustomObject]@{

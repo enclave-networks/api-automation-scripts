@@ -56,7 +56,9 @@ foreach ($dnsName in $dnsNames)
 {
     "Querying DNS for $dnsName..."
     try {
-        $dnsAddresses += Resolve-DnsName $dnsName A | 
+        # The answer for an alias also contains CNAME records, which have no IPAddress property.
+        $dnsAddresses += Resolve-DnsName $dnsName A |
+            Where-Object { $_.Type -eq 'A' } |
             Select-Object -ExpandProperty IPAddress | 
             ForEach-Object {@{
                 ipRange = "$_"
