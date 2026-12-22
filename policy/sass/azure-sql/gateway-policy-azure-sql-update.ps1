@@ -70,7 +70,7 @@ if ($subnets.Count -eq 0) {
 }
 
 $search = [uri]::EscapeDataString($policyName)
-$response = Invoke-RestMethod -ContentType $contentType -Method Get -Uri "https://api.enclave.io/org/$orgId/policies?search=$search" -Headers $headers;
+$response = Invoke-RestMethod -ContentType $contentType -Method Get -Uri "https://api.enclave.io/org/$orgId/policies?include_disabled=true&search=$search" -Headers $headers;
 
 # The API search matches partial names. This script replaces every range on the policy,
 # so require the full name to avoid overwriting a different one.
