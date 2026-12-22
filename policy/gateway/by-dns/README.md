@@ -41,8 +41,8 @@ For example, if your tenant name is `customer1` you may use the script as follow
                                 -apiKey <apiKey> `
                                 -policyName <policyName> `
                                 -dnsNames customer1.eu.itglue.com, `
-                                          itglue-cdn-prod-itglue.com, `
-                                          itg-api-prod-api-lb-us-west-2.itglue.com `
+                                          itglue-cdn-prod.itglue.com, `
+                                          itg-api-prod-api-lb-us-west-2.itglue.com, `
                                           itg-api-prod-eu-api-lb-eu-central-1.itglue.com `
                                 -test
 ```
