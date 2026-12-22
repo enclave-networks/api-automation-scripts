@@ -57,24 +57,26 @@ foreach ($dnsName in $dnsNames)
     "Querying DNS for $dnsName..."
     try {
         # The answer for an alias also contains CNAME records, which have no IPAddress property.
-        $dnsAddresses += Resolve-DnsName $dnsName A |
+        $resolved = @(Resolve-DnsName $dnsName A |
             Where-Object { $_.Type -eq 'A' } |
-            Select-Object -ExpandProperty IPAddress | 
+            Select-Object -ExpandProperty IPAddress |
             ForEach-Object {@{
                 ipRange = "$_"
-                description = "$dnsName" 
-            }}
+                description = "$dnsName"
+            }})
+
+        if ($resolved.Count -eq 0) {
+            throw "no IPv4 addresses found"
+        }
+
+        $dnsAddresses += $resolved
     }
     catch {
-        <#Do this if a terminating exception happens#>
-        Write-Host "Failed to resolve DNS name $dnsName; continuing : $_"
+        # The new addresses replace the existing ones, so continuing without this name
+        # would stop routing its traffic through the gateway.
+        Write-Error "Failed to resolve DNS name $dnsName; policy not changed : $_"
+        return;
     }
-}
-
-if ($dnsAddresses.Count -eq 0)
-{
-    Write-Error "No DNS addresses found for any of the provided DNS names."
-    return;
 }
 
 $policyPatch = @{

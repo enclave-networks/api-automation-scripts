@@ -124,6 +124,10 @@ function Get-DnsIPv4Addresses {
             # the answer for an alias also contains CNAME records, which have no IPAddress property
             $resolved = Resolve-DnsName $dnsName -Type A | Where-Object { $_.Type -eq 'A' } | Select-Object -ExpandProperty IPAddress
 
+            if (-not $resolved) {
+                throw "no IPv4 addresses found"
+            }
+
             foreach ($ip in $resolved) {
                 $ipAddresses += [PSCustomObject]@{
                     Name    = $dnsName
@@ -132,13 +136,10 @@ function Get-DnsIPv4Addresses {
             }
         }
         catch {
-            Write-Host "Failed resolving dnsName: $_"
+            # The new ranges replace the existing ones, so continuing without this name
+            # would start routing its traffic through the gateway.
+            throw "Failed to resolve DNS name $dnsName; policy not changed : $_"
         }
-    }
-
-    if ($ipAddresses.Count -eq 0) {
-        Write-Error "No DNS addresses found for any of the provided DNS names."
-        return
     }
 
     return $ipAddresses
